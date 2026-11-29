@@ -35,9 +35,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Kein „Ziehen zum Aktualisieren“ am Tablet: sonst lädt die Seite neu und die Punkte sind weg */
+  overscroll-behavior-y: none;
 }
 
 body {
+  overscroll-behavior-y: none;
   margin: 0;
   background: var(--hintergrund);
   color: var(--text);
