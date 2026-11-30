@@ -137,6 +137,45 @@
     return e;
   };
 
+  /**
+   * Baut einen Chat-Verlauf aus dem Seitenfeld „chat“:
+   * { titel, rechts, nachrichten: [ { von, text } | { system } ] }
+   * „rechts“ = Name, dessen Nachrichten rechts stehen (Standard: die zweite Person im Chat;
+   * im Gruppenchat mit mehr als zwei Personen siehe unten).
+   */
+  EE.baueChat = function (chat) {
+    var el = EE.el;
+    var namen = [];
+    chat.nachrichten.forEach(function (n) { if (n.von && namen.indexOf(n.von) === -1) namen.push(n.von); });
+    // Gruppenchat (mehr als zwei Personen): jede Person bekommt eine eigene Farbe (Reihenfolge
+    // des ersten Auftretens). Ist „rechts“ angegeben, steht nur diese Person rechts. Sonst wechselt
+    // die Seite bei jedem Sprecherwechsel, damit man sofort sieht: Jetzt schreibt jemand anderes.
+    var gruppe = namen.length > 2;
+    var rechts = chat.rechts || (gruppe ? null : namen[1]);
+    var abwechselnd = gruppe && !chat.rechts;
+    var ANZAHL_FARBEN = 6;
+    var seiteRechts = true, letzter = null;
+    return el("div", { class: "chat" + (gruppe ? " chat-gruppe" : ""), role: "group", "aria-label": chat.titel || "Chat" }, [
+      chat.titel ? el("div", { class: "chat-titel", text: chat.titel }) : null
+    ].concat(chat.nachrichten.map(function (n) {
+      if (n.system) return el("div", { class: "chat-system", text: n.system });
+      var farbe = gruppe ? " chat-farbe-" + (namen.indexOf(n.von) % ANZAHL_FARBEN) : "";
+      var istRechts;
+      if (abwechselnd) {
+        if (n.von !== letzter) { seiteRechts = !seiteRechts; letzter = n.von; }
+        istRechts = seiteRechts;
+      } else {
+        istRechts = n.von === rechts;
+      }
+      return el("div", { class: "chat-zeile " + (istRechts ? "chat-rechts" : "chat-links") }, [
+        el("div", { class: "chat-blase" + farbe }, [
+          el("span", { class: "chat-name", text: n.von }),
+          el("span", { class: "chat-text", text: n.text })
+        ])
+      ]);
+    })));
+  };
+
   /** Gibt eine gemischte Kopie zurück (Fisher-Yates). */
   EE.mischen = function (liste) {
     var a = liste.slice();

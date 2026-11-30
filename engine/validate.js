@@ -11,16 +11,16 @@
   var EE = window.EE;
 
   var BLATT_FELDER = ["id", "titel", "nummer", "beschreibung", "tipps", "seiten"];
-  var AUFGABE_FELDER = ["typ", "thema", "stufe", "bild", "bildQuelle", "erklaerung", "punkte"];
+  var AUFGABE_FELDER = ["typ", "thema", "stufe", "bild", "bildQuelle", "chat", "erklaerung", "punkte"];
   var TYP_FELDER = {
-    "info": ["typ", "titel", "text", "merksatz", "textDanach", "abschnitte", "kasten", "tippsAnzeigen", "bild", "bildQuelle", "stichpunkte"],
+    "info": ["typ", "titel", "text", "merksatz", "textDanach", "abschnitte", "kasten", "tippsAnzeigen", "bild", "bildQuelle", "chat", "stichpunkte"],
     "multiple-choice": AUFGABE_FELDER.concat(["frage", "optionen", "richtig"]),
     "wahr-falsch": AUFGABE_FELDER.concat(["aussage", "richtig"]),
     "eintippen": AUFGABE_FELDER.concat(["frage", "akzeptiert"]),
     "zuordnen": AUFGABE_FELDER.concat(["anweisung", "gruppen", "karten", "stil"]),
     "ja-nein": AUFGABE_FELDER.concat(["frage", "antworten", "aussagen"]),
     "freies-html": AUFGABE_FELDER.concat(["html", "onMount", "bewertet"]),
-    "quiz": ["typ", "thema", "stufe", "titel", "aufgaben", "erklaerung"]
+    "quiz": ["typ", "thema", "stufe", "titel", "chat", "aufgaben", "erklaerung"]
   };
 
   function istText(v) { return typeof v === "string" && v.trim() !== ""; }
@@ -77,6 +77,23 @@
         if (!istText(seite.bild)) f("„bild“ muss ein Pfad sein, z. B. \"bilder/foto.jpg\".");
         else if (/^(https?:)?\/\//i.test(seite.bild)) f("„bild“ muss eine lokale Datei sein (keine Internet-Adresse).");
         if (!istText(seite.bildQuelle)) f("„bildQuelle“ fehlt (Pflicht, wenn ein Bild angegeben ist).");
+      }
+
+      // Chat-Verlauf
+      if (seite.chat !== undefined) {
+        var chat = seite.chat;
+        if (!chat || typeof chat !== "object" || Array.isArray(chat)) f("„chat“ muss ein Objekt sein: { titel, nachrichten: [ { von, text } ] }.");
+        else {
+          if (chat.titel !== undefined && !istText(chat.titel)) f("„chat.titel“ muss ein Text sein.");
+          if (chat.rechts !== undefined && !istText(chat.rechts)) f("„chat.rechts“ muss ein Name sein.");
+          if (!Array.isArray(chat.nachrichten) || chat.nachrichten.length === 0) f("„chat.nachrichten“ muss eine Liste mit mindestens einer Nachricht sein.");
+          else chat.nachrichten.forEach(function (n, j) {
+            var ok = n && typeof n === "object" &&
+              ((istText(n.von) && istText(n.text)) || (istText(n.system) && n.von === undefined));
+            if (!ok) f("„chat.nachrichten“, Nachricht " + (j + 1) + ": braucht { von, text } oder { system }.");
+          });
+          unbekannteFelder(chat, ["titel", "rechts", "nachrichten"], wo + ", chat", hinweise);
+        }
       }
 
       // Gemeinsame Felder bewerteter Aufgaben

@@ -21,6 +21,7 @@
       if (seite.titel) c.appendChild(api.ueberschrift(seite.titel));
       api.bild(c, seite);
       if (seite.text) c.appendChild(el("p", { class: "fliesstext", text: seite.text }));
+      if (api.chat) api.chat(c, seite);
       if (seite.merksatz) {
         // Merkzettel: Kopfzeile „Symbol Merke: Begriff“, darunter der Merksatz groß
         c.appendChild(el("div", { class: "merksatz", role: "note" }, [
@@ -45,6 +46,11 @@
           ]);
         })));
       }
+      if (seite.stichpunkte) {
+        c.appendChild(el("ul", { class: "stichpunkte" }, seite.stichpunkte.map(function (s) {
+          return el("li", { text: s });
+        })));
+      }
       if (seite.kasten) c.appendChild(el("div", { class: "info-kasten", text: seite.kasten }));
       if (seite.tippsAnzeigen) {
         // Die Tipps des Blatts (blatt.tipps) – dieselbe Liste wie hinter dem Knopf „💡 Tipps“
@@ -52,11 +58,6 @@
           el("ul", { class: "tipps-liste" }, api.tipps().map(function (t) { return el("li", { text: t }); }))
         ]));
         c.appendChild(el("p", { class: "hinweis", text: "Diese Tipps kannst du jederzeit oben unter „💡 Tipps“ nachlesen." }));
-      }
-      if (seite.stichpunkte) {
-        c.appendChild(el("ul", { class: "stichpunkte" }, seite.stichpunkte.map(function (s) {
-          return el("li", { text: s });
-        })));
       }
       return {};
     }

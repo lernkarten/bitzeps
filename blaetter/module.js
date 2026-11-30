@@ -11,3 +11,10 @@ registerModul({
   titel: "Fotos von anderen",
   beschreibung: "Darf ich das Foto teilen? Das entscheidest du nicht allein."
 });
+
+// TODO: Modulnummer mit der Lehrkraft abstimmen (vorläufig 13)
+registerModul({
+  nummer: "13",
+  titel: "Cybermobbing",
+  beschreibung: "Wenn jemand im Internet immer wieder gemein ist: erkennen und richtig reagieren."
+});

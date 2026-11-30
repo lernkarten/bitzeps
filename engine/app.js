@@ -283,6 +283,7 @@
           el("span", { class: "marke-unterzeile", text: "Grips fürs Netz" })
         ])
       ]),
+      el("p", { class: "hinweis-aufbau", role: "note", text: "🚧 Diese Seite ist noch im Aufbau. Es kommen noch weitere Übungen dazu." }),
       el("h1", { text: "Hallo!" }),
       el("p", { class: "fliesstext", text: "Hier kannst du üben, wie du sicher mit Handy, Tablet und Internet umgehst." }),
       el("label", { for: "name-eingabe", class: "label", text: "Dein ausgedachter Name" }),
@@ -321,9 +322,13 @@
         modul.nummer ? el("span", { class: "kachel-nummer", text: "Modul " + modul.nummer }) : null,
         el("span", { class: "kachel-titel", text: modul.titel }),
         modul.beschreibung ? el("span", { class: "kachel-text", text: modul.beschreibung }) : null,
-        gemacht
-          ? stand(gemacht + " von " + anzahl + " Übungen gemacht · " + punkte + " von " + max + " Punkten", max ? punkte / max : 0, gemacht === anzahl)
-          : el("span", { class: "kachel-info", text: anzahl + (anzahl === 1 ? " Übung" : " Übungen") })
+        // Punkte immer anzeigen (ist/soll), Summe über alle Übungen des Moduls
+        stand(
+          (max && punkte === max ? "⭐ " : "") + punkte + " von " + max + " Punkten · " +
+            (gemacht ? gemacht + " von " + anzahl + " Übungen gemacht" : anzahl + (anzahl === 1 ? " Übung" : " Übungen")),
+          max ? punkte / max : 0,
+          max > 0 && punkte === max
+        )
       ]);
     }));
     neueAnsicht([
@@ -349,15 +354,17 @@
     var titel = (modul.nummer ? "Modul " + modul.nummer + " · " : "") + modul.titel;
     setzeKopf({ titel: titel, zurueck: zeigeUebersicht, zurueckText: "Alle Themen" });
     var kacheln = el("div", { class: "kacheln" }, modul.blaetter.map(function (blatt) {
-      var anzahl = blatt.seiten.filter(EE.istBewertet).length;
       var best = EE.session.bestwerte[blatt.id];
+      var max = maxPunkteBlatt(blatt);
+      var punkte = best ? best.punkte : 0;
       return el("button", { type: "button", class: "kachel", onclick: function () { starteBlatt(blatt, EE.quelle.seiten(blatt), false); } }, [
         blatt.nummer !== undefined ? el("span", { class: "kachel-nummer", text: String(blatt.nummer) }) : null,
         el("span", { class: "kachel-titel", text: kurztitel(blatt, modul) }),
         blatt.beschreibung ? el("span", { class: "kachel-text", text: blatt.beschreibung }) : null,
-        best
-          ? stand((best.punkte === best.max ? "⭐ " : "") + "Bestes Ergebnis: " + best.punkte + " von " + best.max + " Punkten", best.punkte / best.max, best.punkte === best.max)
-          : el("span", { class: "kachel-info", text: anzahl + (anzahl === 1 ? " Aufgabe" : " Aufgaben") })
+        // Punkte immer anzeigen (ist/soll): bestes Ergebnis dieser Sitzung, sonst 0
+        max
+          ? stand((punkte === max ? "⭐ " : "") + punkte + " von " + max + " Punkten", punkte / max, punkte === max)
+          : el("span", { class: "kachel-info", text: "Nur Erklärseiten, keine Punkte" })
       ]);
     }));
     neueAnsicht([
@@ -428,6 +435,7 @@
     var api = {
       ueberschrift: function (text) { return el("h2", { class: "frage", text: text }); },
       bild: function (container, s) {
+        if (s.chat && s.typ !== "info") api.chat(container, s);
         if (!s.bild) return;
         var img = el("img", { src: s.bild, alt: "", class: "bild" });
         img.addEventListener("error", function () {
@@ -437,6 +445,11 @@
           img,
           el("figcaption", { class: "bildquelle", text: "Bild: " + s.bildQuelle })
         ]));
+      },
+      // Chat-Verlauf (Feld „chat“). Info-Seiten rufen das selbst nach dem Text auf,
+      // alle anderen Seitentypen bekommen den Chat über api.bild direkt unter die Frage.
+      chat: function (container, s) {
+        if (s.chat) container.appendChild(EE.baueChat(s.chat));
       },
       pruefenAusloesen: function () { pruefen(); },
       tipps: function () { return d.blatt.tipps || []; },

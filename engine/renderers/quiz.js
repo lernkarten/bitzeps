@@ -25,6 +25,7 @@
 
     render: function (c, seite, api) {
       if (seite.titel) c.appendChild(api.ueberschrift(seite.titel));
+      if (seite.chat && api.chat) api.chat(c, seite);   // ein Chat für alle Teilaufgaben
 
       // Teilaufgaben bekommen kleinere Überschriften, sonst dieselbe api
       var teilApi = Object.assign({}, api, {
