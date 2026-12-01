@@ -10,7 +10,7 @@
  *         Korrigiert gegenüber der Folie: Max „stell sie (statt ihn) nicht so bloß“,
  *         Peter spricht Bernd an (statt „Tom“).
  *
- * TODO Lehrkraft prüfen: „Melden“ bewusst weggelassen (wie in 13-II). „Täter“ und „Opfer“ kindgerecht
+ * Bewusste Entscheidungen: „Melden“ weggelassen (wie in 13-II). „Täter“ und „Opfer“ kindgerecht
  *                        umschrieben („die Person, die gemein ist“ / „die betroffene Person“).
  */
 (function () {
@@ -165,13 +165,12 @@
           { text: "Fotos von jemandem schicken wir nur, wenn wir vorher gefragt haben.", gruppe: 0 },
           { text: "Wenn jemand gemein ist, sagen wir: „Stopp!“", gruppe: 0 },
           { text: "Wir achten die Privatsphäre anderer: Private Dinge über andere geben wir nicht weiter.", gruppe: 0 },
-          { text: "Wir schicken nur, was alle in der Gruppe interessiert.", gruppe: 0 },
           { text: "Peinliche Fotos von anderen sind okay, wenn sie lustig sind.", gruppe: 1,
             hinweis: "Lustig für wen? Wer auf dem Foto ist, findet es vielleicht gar nicht lustig." },
           { text: "Wer nicht sofort antwortet, fliegt aus der Gruppe.", gruppe: 1,
             hinweis: "Niemand muss immer online sein. Deshalb wirft man niemanden aus der Gruppe." },
-          { text: "Jeder darf schreiben, was er will.", gruppe: 1,
-            hinweis: "Gemeine Nachrichten und Beleidigungen sind auch im Chat nicht okay." }
+          { text: "Wer nervt, fliegt raus.", gruppe: 1,
+            hinweis: "„Nerven“ findet jeder anders. In den Klassenchat gehören alle aus der Klasse. Wenn dich etwas stört, sag es freundlich." }
         ],
         erklaerung: "Gute Chatregeln sorgen dafür, dass sich alle in der Gruppe wohlfühlen. Am besten überlegt ihr eure Regeln gemeinsam in der Klasse und schreibt sie auf."
       }

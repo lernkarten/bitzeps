@@ -12,9 +12,16 @@ registerModul({
   beschreibung: "Darf ich das Foto teilen? Das entscheidest du nicht allein."
 });
 
-// TODO: Modulnummer mit der Lehrkraft abstimmen (vorläufig 13)
 registerModul({
   nummer: "13",
   titel: "Cybermobbing",
   beschreibung: "Wenn jemand im Internet immer wieder gemein ist: erkennen und richtig reagieren."
+});
+
+registerModul({
+  nummer: "14",
+  titel: "Urheberrecht",
+  beschreibung: "Was du malst, schreibst oder filmst, gehört dir.",
+  // Noch gesperrt (Schloss auf der Kachel). Freischalten: diese Zeile löschen oder auf false setzen.
+  gesperrt: true
 });

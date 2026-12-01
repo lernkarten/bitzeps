@@ -3,9 +3,6 @@
  *
  * Quelle: Unterrichtsfolie „Du fotografierst eine Verkäuferin im Café…“ (6 Fragen)
  *
- * TODO Lehrkraft prüfen: Intro-Text und Tipps (Entwurf, gemeinsam überarbeiten);
- * Ampel-Zuordnung im Café.
- *
  * Bild: vorläufig aus der Folie ausgeschnitten (Quelle: Magnific; Original in besserer Auflösung wäre besser).
  */
 registerBlatt({

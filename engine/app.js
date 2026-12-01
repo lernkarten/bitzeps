@@ -91,7 +91,7 @@
       if (!erg.fehler.length && nachNummer[String(m.nummer)]) erg.fehler.push("Die Modulnummer „" + m.nummer + "“ gibt es zweimal.");
       erg.hinweise.forEach(function (h) { EE.meldeHinweis(name + ": " + h); });
       if (erg.fehler.length) { erg.fehler.forEach(function (f) { EE.meldeFehler(name + ": " + f); }); return; }
-      nachNummer[String(m.nummer)] = { nummer: String(m.nummer), titel: m.titel, beschreibung: m.beschreibung, blaetter: [] };
+      nachNummer[String(m.nummer)] = { nummer: String(m.nummer), titel: m.titel, beschreibung: m.beschreibung, gesperrt: m.gesperrt === true, blaetter: [] };
     });
 
     var weitere = { nummer: null, titel: "Weitere Übungen", beschreibung: null, blaetter: [] };
@@ -246,7 +246,19 @@
     zurueck.focus();
   }
 
-  function neueAnsicht(kinder) {
+  function neueAnsicht(kinder, bildQuellen) {
+    var nachweis = document.getElementById("bildnachweis");
+    if (nachweis) {
+      nachweis.innerHTML = "";
+      (bildQuellen || []).forEach(function (q, i) {
+        nachweis.appendChild(document.createTextNode(i === 0 ? "Bild: " : ", "));
+        var link = EE.BILDQUELLEN_LINKS[q];
+        nachweis.appendChild(link
+          ? el("a", { href: link, target: "_blank", rel: "noopener noreferrer", text: q })
+          : document.createTextNode(q));
+      });
+      nachweis.hidden = !(bildQuellen && bildQuellen.length);
+    }
     var offen = document.querySelector(".tipps-overlay");
     if (offen) offen.remove();
     main.innerHTML = "";
@@ -312,6 +324,15 @@
     var liste = EE.quelle.module();
     var kacheln = el("div", { class: "kacheln" }, liste.map(function (modul) {
       var anzahl = modul.blaetter.length;
+      // Gesperrtes Modul (gesperrt: true in blaetter/module.js): Kachel mit Schloss, nicht antippbar
+      if (modul.gesperrt) {
+        return el("button", { type: "button", class: "kachel kachel-modul kachel-gesperrt", disabled: "disabled", "aria-disabled": "true" }, [
+          modul.nummer ? el("span", { class: "kachel-nummer", text: "Modul " + modul.nummer }) : null,
+          el("span", { class: "kachel-titel", text: "🔒 " + modul.titel }),
+          modul.beschreibung ? el("span", { class: "kachel-text", text: modul.beschreibung }) : null,
+          el("span", { class: "kachel-info", text: "Kommt bald. Deine Lehrkraft schaltet das Thema frei." })
+        ]);
+      }
       var gemacht = 0, punkte = 0, max = 0;
       modul.blaetter.forEach(function (b) {
         var best = EE.session.bestwerte[b.id];
@@ -412,6 +433,7 @@
     var gezeigtUm = Date.now();
     var ausgewertet = false;
     var ctrl = {};
+    var bildQuellen = [];
 
     setzeKopf({
       titel: d.blatt.titel + (d.nurFehler ? " – Fehler üben" : ""),
@@ -441,10 +463,9 @@
         img.addEventListener("error", function () {
           img.replaceWith(el("div", { class: "bild-fehlt", text: "Bild fehlt: " + s.bild }));
         });
-        container.appendChild(el("figure", { class: "abbildung" }, [
-          img,
-          el("figcaption", { class: "bildquelle", text: "Bild: " + s.bildQuelle })
-        ]));
+        container.appendChild(el("figure", { class: "abbildung" }, [img]));
+        // Quelle steht dezent in der Fußzeile, nicht direkt am Bild
+        if (s.bildQuelle && bildQuellen.indexOf(s.bildQuelle) < 0) bildQuellen.push(s.bildQuelle);
       },
       // Chat-Verlauf (Feld „chat“). Info-Seiten rufen das selbst nach dem Text auf,
       // alle anderen Seitentypen bekommen den Chat über api.bild direkt unter die Frage.
@@ -463,7 +484,7 @@
       ctrl = renderer.render(inhalt, seite, api) || {};
     } catch (e) {
       seiteKaputt(e, "beim Anzeigen");
-      neueAnsicht([karte]);
+      neueAnsicht([karte], bildQuellen);
       return;
     }
 
@@ -488,7 +509,7 @@
       zeigeWeiter();
     } // sonst: freies-html meldet selbst über api.antwort()
 
-    neueAnsicht([karte]);
+    neueAnsicht([karte], bildQuellen);
 
     function pruefen() {
       if (ausgewertet || typeof ctrl.pruefen !== "function") return;

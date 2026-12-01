@@ -235,7 +235,8 @@
     else if (String(modul.nummer).indexOf("-") !== -1) fehler.push("„nummer“ eines Moduls hat keinen Bindestrich (\"12\", nicht \"12-I\").");
     if (!istText(modul.titel)) fehler.push("„titel“ fehlt.");
     if (modul.beschreibung !== undefined && !istText(modul.beschreibung)) fehler.push("„beschreibung“ muss ein Text sein.");
-    unbekannteFelder(modul, ["nummer", "titel", "beschreibung"], "Modul", hinweise);
+    if (modul.gesperrt !== undefined && typeof modul.gesperrt !== "boolean") fehler.push("„gesperrt“ muss true oder false sein.");
+    unbekannteFelder(modul, ["nummer", "titel", "beschreibung", "gesperrt"], "Modul", hinweise);
     return { fehler: fehler, hinweise: hinweise };
   };
 

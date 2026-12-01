@@ -5,7 +5,6 @@
  * Auf der Bühne/im Stadion gehört Fotografieren dazu; privat haben auch sie eine Privatsphäre.
  * Einführungstext mit der Lehrkraft abgestimmt (13.11.2026).
  *
- * TODO Lehrkraft prüfen: Konzert-Aufgabe (erster Wurf), Tipps (Entwurf).
  * Bild: vorläufig aus der Folie ausgeschnitten (Quelle: Magnific; Original in besserer Auflösung wäre besser).
  */
 registerBlatt({

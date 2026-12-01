@@ -6,7 +6,7 @@
  * Person, die gemein ist), Regeln („Nur Spaß“, Smiley, nicht schuld, früh Hilfe holen).
  * Abschluss: die drei wichtigsten Botschaften.
  *
- * TODO Lehrkraft prüfen: Fälle zu den Formen, Abschlussbotschaften. „Melden“ bewusst weggelassen (wie 13-II/III).
+ * „Melden“ bewusst weggelassen (wie 13-II/III).
  */
 registerBlatt({
   id: "cybermobbing-das-weisst-du-jetzt",
@@ -18,7 +18,7 @@ registerBlatt({
     "Du bist nicht schuld.",
     "Sag klar: „Hör auf, das geht nicht!“ Beleidige nicht zurück.",
     "Bleib nicht still, wenn du Cybermobbing mitbekommst. Wer schweigt, hilft der Person, die gemein ist.",
-    "Hol dir Hilfe, gern schon ganz am Anfang."
+    "Hol dir Hilfe. Du musst nicht warten, bis es schlimm wird."
   ],
 
   seiten: [
@@ -51,7 +51,7 @@ registerBlatt({
     // 3. Selbst betroffen
     {
       typ: "ja-nein", thema: "Cybermobbing: richtig reagieren", stufe: 1,
-      frage: "Dich selbst ärgert jemand im Internet. Was ist eine gute Idee?",
+      frage: "Du wirst im Chat geärgert. Was ist eine gute Idee?",
       antworten: ["Gute Idee", "Keine gute Idee"],
       aussagen: [
         { text: "Ich sage klar: „Hör auf, das geht nicht!“", richtig: true,
@@ -125,7 +125,7 @@ registerBlatt({
           richtig: false,
           erklaerung: "Doch. Wer zuschaut und schweigt, hilft der Person, die gemein ist." },
         { typ: "wahr-falsch",
-          aussage: "Ich darf mir jederzeit Hilfe holen, auch schon ganz am Anfang.",
+          aussage: "Wenn mir etwas Sorgen macht, darf ich mir sofort Hilfe holen.",
           richtig: true,
           erklaerung: "Stimmt. Du musst nicht warten, bis es schlimm wird." }
       ]

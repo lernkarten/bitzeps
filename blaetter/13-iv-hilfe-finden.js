@@ -6,8 +6,7 @@
  * Teil 2: Geschichte mit Chat (Ole und Finn): die Hilfe-Schritte an einem Beispiel, Woran merkt man es,
  *         Schritte sortieren, kurzes Quiz.
  *
- * TODO Lehrkraft prüfen: Angaben zu den Hilfsangeboten vor der Veröffentlichung auf den
- *                        offiziellen Seiten nachsehen (Stand Recherche 29.11.2026):
+ * Angaben zu den Hilfsangeboten (Stand Recherche 29.11.2026, bei Änderungen auf den offiziellen Seiten nachsehen):
  *   - Nummer gegen Kummer, Kinder- und Jugendtelefon: 116 111, kostenlos, anonym (Zeiten bewusst nicht genannt, können sich ändern);
  *     Online-Beratung per Mail/Chat auf nummergegenkummer.de
  *   - JUUUPORT: Online-Beratung von jungen Leuten für junge Leute (juuuport.de), kostenlos,
@@ -65,7 +64,7 @@ registerBlatt({
         { symbol: "3️⃣", titel: "Hilfe von außen holen", farbe: "gelb",
           text: "Du kannst mit niemandem aus deiner Umgebung sprechen? Dann hol dir Hilfe von außen, am Telefon oder im Internet. Bekannt ist zum Beispiel die Nummer gegen Kummer: 116 111. Dort kannst du kostenlos anrufen und musst deinen Namen nicht sagen. Es gibt aber auch viele andere Angebote, zum Beispiel JUUUPORT. Solche Angebote findest du im Internet ganz leicht." }
       ],
-      kasten: "Du musst nicht warten, bis es richtig schlimm wird. Wenn dir etwas Sorgen macht, darfst du dir jederzeit Hilfe holen, auch gleich am Anfang. Hilfe holen ist mutig, nicht peinlich und kein Petzen."
+      kasten: "Du musst nicht warten, bis es richtig schlimm wird. Wenn dir etwas Sorgen macht, darfst du dir jederzeit Hilfe holen. Hilfe holen ist mutig, nicht peinlich und kein Petzen."
     },
 
     // ---------- Teil 2: Finn und Ole – Schritt für Schritt Hilfe holen ----------
@@ -154,7 +153,7 @@ registerBlatt({
         { typ: "wahr-falsch",
           aussage: "Ich darf mir erst Hilfe holen, wenn es richtig schlimm ist.",
           richtig: false,
-          erklaerung: "Nein. Du darfst dir jederzeit Hilfe holen, auch schon ganz am Anfang." },
+          erklaerung: "Nein. Du darfst dir jederzeit Hilfe holen. Du musst nicht warten, bis es schlimm wird." },
         { typ: "wahr-falsch",
           aussage: "Wenn sich etwas nicht gut anfühlt, darf ich mir Hilfe holen.",
           richtig: true,

@@ -5,7 +5,7 @@
  *         (Abschnitt „Wenn du betroffen bist“).
  * Teil 2: Chat in der Klassengruppe (Folie „Schikanieren II“) aus Peters Sicht, in zwei Abschnitten.
  *
- * TODO Lehrkraft prüfen: Screenshots bewusst weggelassen
+ * Bewusste Entscheidungen: Screenshots weggelassen
  *                        (Chat bleibt ja erhalten). Melden bewusst weggelassen (bei Cybermobbing kaum wirksam).
  *                        Bewusst keine Frage „Ist das Cybermobbing?“ (einzelner Streit, nicht eindeutig)
  *                        und kein Blockieren im Gruppenchat (Nachrichten bleiben dort meist sichtbar).

@@ -13,8 +13,6 @@
  *   1. Tipps kompakt erklären  2. Jahrmarkt-Foto  3.–4. Einstiegsfragen  5. Zuordnung
  *   Kein „Merke dir“ am Ende: Die Tipps sind jederzeit über den Knopf „💡 Tipps“ abrufbar.
  *
- * TODO Lehrkraft prüfen: Einstiegsfragen (Seite 3–4).
- *
  * Bild: vorläufig aus der Folie ausgeschnitten (Quelle: Magnific; Original in besserer Auflösung wäre besser).
  */
 registerBlatt({

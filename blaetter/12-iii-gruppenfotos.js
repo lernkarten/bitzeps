@@ -6,7 +6,6 @@
  * Ablauf (Absprache mit der Lehrkraft vom 12.11.2026):
  *   Fragen ohne Abmachung → Abmachung „nur untereinander teilen“ → Fragen mit Abmachung.
  *   Ziel: Ein Ja gilt nur für das, wozu man Ja gesagt hat.
- * TODO Lehrkraft prüfen: Intro-Text und Tipps (Entwurf), Ja/Nein-Lösungen.
  *
  * Bild: vorläufig aus der Folie ausgeschnitten (Quelle: Magnific; Original in besserer Auflösung wäre besser).
  */

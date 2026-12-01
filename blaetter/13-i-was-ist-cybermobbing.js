@@ -4,9 +4,7 @@
  * Teil 1: Einleitung ins Thema (Texte nach Vorlage der Lehrkraft, 24.11.2026).
  * Teil 2: Chat zwischen Ben und Emma – Cybermobbing erkennen (eigene Geschichte).
  * Teil 3: Chat zwischen Jonas und Mila (Folie „Schikanieren I“) – richtig reagieren, in zwei Abschnitten.
- *
- * TODO Lehrkraft prüfen: Modulnummer (Folgen von Cybermobbing jetzt in 13-IV),
- *                        Übung zum Chat und Tipps (erster Wurf).
+ * (Folgen von Cybermobbing stehen in 13-IV.)
  */
 (function () {
   // Der Chat aus der Folie, aufgeteilt in zwei Abschnitte

@@ -29,6 +29,12 @@
     entwicklung: false
   };
 
+  // Bildquellen, die laut Lizenz verlinkt werden müssen: bildQuelle-Text → Link.
+  // Die Fußzeile zeigt den Text dann als Link (öffnet in neuem Tab, ohne Referrer).
+  EE.BILDQUELLEN_LINKS = {
+    "Designed by Magnific": "https://www.magnific.com"
+  };
+
   EE.renderers = {}; // typ → Renderer-Objekt (siehe engine/renderers/)
   EE.blaetterRoh = []; // { blatt, datei } – noch nicht geprüft
   EE.moduleRoh = []; // { modul, datei } – noch nicht geprüft

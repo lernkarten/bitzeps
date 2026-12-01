@@ -5,7 +5,6 @@
  *
  * Aufgaben mit der Lehrkraft abgestimmt (12.11.2026): Fotografieren ist meistens in Ordnung,
  * Verschicken/Veröffentlichen nur, wenn alle auf dem Foto Ja sagen.
- * TODO Lehrkraft prüfen: Intro-Text und Tipps (Entwurf, gemeinsam überarbeiten).
  *
  * Bild: vorläufig aus der Folie ausgeschnitten (Quelle: Magnific; Original in besserer Auflösung wäre besser).
  */
