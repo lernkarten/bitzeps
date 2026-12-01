@@ -101,8 +101,8 @@
         if (!istText(seite.thema)) f("„thema“ fehlt.");
         if (![1, 2, 3].includes(seite.stufe)) f("„stufe“ muss 1, 2 oder 3 sein.");
         if (seite.punkte !== undefined && !(istGanzzahl(seite.punkte) && seite.punkte > 0)) f("„punkte“ muss eine ganze Zahl größer 0 sein.");
-        // Beim Quiz haben die Teilaufgaben eigene Erklärungen
-        if (!istText(seite.erklaerung) && seite.typ !== "quiz") h("„erklaerung“ fehlt (empfohlen: kurz erklären, warum).");
+        // Beim Quiz und bei ja-nein haben die Teilaufgaben/Aussagen eigene Erklärungen
+        if (!istText(seite.erklaerung) && seite.typ !== "quiz" && seite.typ !== "ja-nein") h("„erklaerung“ fehlt (empfohlen: kurz erklären, warum).");
       }
 
       // Typ-spezifisch

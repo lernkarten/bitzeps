@@ -24,7 +24,8 @@
     zuordnenWertung: "proKarte",
     nameMaxLaenge: 20,
 
-    // NUR FÜR DIE ENTWICKLUNG: zeigt auf jeder Seite einen Knopf „Überspringen“.
+    // NUR FÜR DIE ENTWICKLUNG: zeigt auf jeder Seite einen Knopf „Überspringen“
+    // und das Banner mit Prüf-Hinweisen und Fehlern.
     // Vor der Veröffentlichung auf false setzen!
     entwicklung: false
   };
@@ -77,7 +78,8 @@
 
   function zeigeBanner() {
     var banner = document.getElementById("dev-banner");
-    if (!banner) return;
+    // Online (entwicklung: false) sehen die Kinder kein Banner; Meldungen stehen nur in der Konsole.
+    if (!banner || !EE.KONFIG.entwicklung) return;
     var anzahlFehler = EE.meldungen.filter(function (m) { return m.art === "fehler"; }).length;
     var anzahlHinweise = EE.meldungen.length - anzahlFehler;
 
