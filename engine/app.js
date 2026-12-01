@@ -289,11 +289,7 @@
     var fehler = el("p", { class: "hinweis-pruefen", role: "status", "aria-live": "polite" });
     var form = el("form", { class: "karte start", autocomplete: "off", novalidate: true }, [
       el("div", { class: "marke" }, [
-        el("img", { class: "marke-logo", src: "bilder/logo.svg", alt: "", width: "110", height: "100" }),
-        el("div", { class: "marke-text" }, [
-          el("span", { class: "marke-name" }, [el("span", { class: "marke-bit", text: "Bit" }), "zeps"]),
-          el("span", { class: "marke-unterzeile", text: "Grips fürs Netz" })
-        ])
+        el("img", { class: "marke-logo", src: "bilder/logo-voll.svg", alt: "Bitzeps – Grips fürs Netz", width: "900", height: "870" })
       ]),
       el("p", { class: "hinweis-aufbau", role: "note", text: "🚧 Diese Seite ist noch im Aufbau. Es kommen noch weitere Übungen dazu." }),
       el("h1", { text: "Hallo!" }),

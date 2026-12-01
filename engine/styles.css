@@ -3,15 +3,20 @@
 :root {
   color-scheme: light;
 
-  --hintergrund: #f5f2ea;
+  --hintergrund: #f3f6fa;
   --flaeche: #ffffff;
   --text: #1f2933;
   --text-leise: #52606d;
-  --rand: #d9d3c4;
+  --rand: #d5dde8;
 
-  --primaer: #1f5f9e;          /* Kontrast zu Weiß ≈ 6.6:1 */
-  --primaer-dunkel: #174a7c;
-  --primaer-hell: #e3eef9;
+  --primaer: #033d88;          /* Logo-Blau, Kontrast zu Weiß ≈ 11:1 */
+  --primaer-dunkel: #022c63;
+  --primaer-hell: #e3ecf8;
+  /* Logo-Akzente: Türkis nur für Flächen (auf Weiß zu hell für Text), Orange sparsam */
+  --akzent: #03cec6;
+  --akzent-text: #0b7f78;      /* Türkis als Textfarbe, Kontrast zu Weiß ≈ 4.9:1 */
+  --akzent-hell: #e0f8f6;
+  --orange: #fd7f03;
 
   --richtig: #1b6b3a;
   --richtig-hell: #e4f3e8;
@@ -107,7 +112,7 @@ h1:focus, h2:focus { outline: none; }
 .fortschritt-balken {
   flex: 1;
   height: 12px;
-  background: #ebe6da;
+  background: #e3e9f1;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -161,13 +166,8 @@ h1:focus, h2:focus { outline: none; }
 /* ---------- Start ---------- */
 .start { max-width: 600px; margin: 24px auto 0; }
 .start .knopf.haupt { width: 100%; margin-top: 8px; }
-.marke { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid #e3e8f0; }
-.marke-logo { width: 92px; height: auto; flex: none; }
-.marke-text { display: flex; flex-direction: column; gap: 2px; }
-.marke-name { font-size: 2.1rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; color: #1f4e8c; }
-/* „Bit“ in Computerschrift; dunkleres Türkis als im Logo, damit der Kontrast reicht */
-.marke-bit { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; color: #127a87; }
-.marke-unterzeile { font-size: 1.05rem; font-weight: 600; color: #4a5568; }
+.marke { display: flex; justify-content: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid var(--rand); }
+.marke-logo { width: 220px; max-width: 60%; height: auto; }
 .hinweis-aufbau { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--teilweise-hell); color: var(--teilweise); font-size: 1rem; font-weight: 600; }
 .label { display: block; font-weight: 700; margin: 8px 0 8px; }
 .datenschutz {
@@ -223,7 +223,7 @@ h1:focus, h2:focus { outline: none; }
   cursor: pointer;
   touch-action: manipulation;
 }
-.kachel:active { border-color: var(--primaer); background: var(--primaer-hell); }
+.kachel:active { border-color: var(--akzent); background: var(--akzent-hell); }
 /* Gesperrtes Modul: sichtbar, aber nicht antippbar */
 .kachel.kachel-gesperrt,
 .kachel.kachel-gesperrt:active { cursor: default; border-style: dashed; background: var(--flaeche); box-shadow: none; opacity: 0.7; }
@@ -237,7 +237,7 @@ h1:focus, h2:focus { outline: none; }
 .kachel-stand-text { font-size: 1rem; font-weight: 600; color: var(--primaer-dunkel); }
 .kachel-stand.ist-fertig .kachel-stand-text { color: var(--richtig); }
 .kachel-balken { display: block; height: 8px; border-radius: 999px; background: var(--primaer-hell); overflow: hidden; }
-.kachel-balken-fuellung { display: block; height: 100%; border-radius: 999px; background: var(--primaer); }
+.kachel-balken-fuellung { display: block; height: 100%; border-radius: 999px; background: var(--akzent); }
 .kachel-stand.ist-fertig .kachel-balken-fuellung { background: var(--richtig); }
 
 /* ---------- Bilder ---------- */
@@ -332,7 +332,7 @@ h1:focus, h2:focus { outline: none; }
   margin-bottom: 16px;
   border: 2px dashed var(--rand);
   border-radius: 14px;
-  background: #faf8f3;
+  background: #f7f9fc;
 }
 .ablage-leer { display: none; margin: 8px; color: var(--text-leise); font-size: 1.05rem; }
 .ablage.ist-leer .ablage-leer { display: block; }
@@ -367,7 +367,7 @@ h1:focus, h2:focus { outline: none; }
   text-align: left;
   border: 0;
   border-radius: 10px;
-  background: #f1eee6;
+  background: #eef2f7;
   color: var(--text);
   cursor: pointer;
   touch-action: manipulation;
@@ -396,9 +396,9 @@ button.spielkarte {
   min-height: var(--touch);
   padding: 12px 16px;
   background: #fff;
-  border: 2px solid #b9b2a1;
+  border: 2px solid #a9b6c8;
   border-radius: 12px;
-  box-shadow: 0 2px 0 #d9d3c4;
+  box-shadow: 0 2px 0 #d5dde8;
   color: var(--text);
   cursor: grab;
   touch-action: none;           /* nötig fürs Ziehen per Finger */
@@ -525,7 +525,7 @@ button.spielkarte .karten-hinweis {
   max-width: 160px;
   min-height: 52px;
   padding: 8px 18px;
-  border: 2px solid #b9b2a1;
+  border: 2px solid #a9b6c8;
   border-radius: 999px;
   background: #fff;
   color: var(--text);
@@ -546,7 +546,7 @@ button.spielkarte .karten-hinweis {
   .jn-zeile.ist-richtig, .jn-zeile.ist-falsch { align-items: flex-start; }
 }
 
-.jn-zeile.beantwortet { border-color: #b7cde3; }
+.jn-zeile.beantwortet { border-color: #b3c6e0; }
 .jn-zeile.offen { border-color: var(--teilweise); background: var(--teilweise-hell); }
 .jn-zeile.ist-richtig { border-color: var(--richtig); background: var(--richtig-hell); }
 .jn-zeile.ist-falsch { border-color: var(--falsch); background: var(--falsch-hell); }
